@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krillove Daily Dive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sweet, silly, a love note dressed up as a trivia game
+   IDEA: a deep-sea dive where the only rare answer is her
+   PICTURE: an ocean scene with a swarm of pink krill and rising bubbles
+   COLOUR and TYPE: deep sea blue, coral pink accent, krill orange; Fredoka + Nunito
+   LAYOUT: one centred card over a full-bleed ocean, depth meter alongside */
+:root{color-scheme:dark;--deep:#06213f;--sea:#0b3d6b;--ink:#eaf6ff;--soft:#a9c9e6;--pink:#ff7aa2;--krill:#ff9f6e;--card:rgba(8,32,62,.78);--line:rgba(169,201,230,.25)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,#1a6aa0 0%,var(--sea) 30%,var(--deep) 75%,#020c1a 100%);background-attachment:fixed;min-height:100%}
+h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
+button{font:600 17px Fredoka,sans-serif;min-height:48px;border:0;border-radius:999px;padding:0 26px;cursor:pointer;background:var(--pink);color:#3a0718;box-shadow:0 4px 0 #c04a73}
+button:active{transform:translateY(2px);box-shadow:0 2px 0 #c04a73}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+*{font-family:"Pixelify Sans",monospace!important}
+#ocean{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background:linear-gradient(180deg,#4fb3e0 0%,#1a6aa0 14%,#0b3d6b 32%,#06213f 55%,#03122a 78%,#010610 100%);background-size:100% 450%;background-position:0% 0%;transition:background-position 1.4s cubic-bezier(.45,0,.2,1)}
+.burst{animation-duration:1.3s!important;animation-timing-function:ease-in!important}
+.dive{animation:dive .45s ease-in forwards}
+@keyframes dive{to{transform:translateY(-80px);opacity:0}}
+.enter{animation:enter .7s cubic-bezier(.2,.8,.2,1)}
+@keyframes enter{from{transform:translateY(90px);opacity:0}}
+.bub{position:absolute;bottom:-30px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 30% 30%,rgba(255,255,255,.5),rgba(255,255,255,.05) 60%);animation:rise linear infinite}
+@keyframes rise{to{transform:translateY(-115vh) translateX(20px)}}
+.wrap{position:relative;z-index:1;max-width:720px;margin:0 auto;padding:clamp(20px,4vw,48px) 16px 40px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,36px);backdrop-filter:blur(6px);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.hero{text-align:center}
+.hero h1{font-size:clamp(40px,9vw,64px);line-height:1.05;margin:4px 0 6px;color:var(--pink);text-shadow:0 4px 0 #7a1c3d}
+.hero p{color:var(--soft);margin:0 auto 18px;max-width:46ch}
+.hero svg{width:100%;max-width:440px;height:auto;display:block;margin:0 auto 10px}
+.rules{text-align:left;display:grid;gap:8px;margin:0 auto 22px;max-width:440px;padding:0;list-style:none}
+.rules li{display:flex;gap:10px;align-items:flex-start}
+.rules b{color:var(--krill);flex:none;width:1.4em;text-align:center}
+.small{font-size:13px;color:var(--soft)}
+</style>
+<div id="ocean"></div>
+
+<main class="wrap">
+<section class="card hero" id="start">
+  <svg viewBox="0 0 440 200" aria-hidden="true">
+    <defs>
+      <g id="krill">
+        <path d="M0 0 C 14 -16 46 -16 60 -2 C 52 8 30 14 8 10 Z" fill="#ff8fb0"/>
+        <path d="M8 10 C 30 14 52 8 60 -2 C 50 14 26 20 8 10 Z" fill="#d8547e"/>
+        <path d="M14 -9 C 28 -14 42 -12 52 -6" stroke="#ffd0de" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="50" cy="-4" r="3.4" fill="#2a0b18"/><circle cx="51" cy="-5" r="1.1" fill="#fff"/>
+        <path d="M58 -4 q 18 -12 30 -6 M58 -2 q 20 -4 30 4" stroke="#ffb3c8" stroke-width="1.6" fill="none"/>
+        <path d="M20 10 l-4 9 M30 12 l-3 9 M40 11 l-2 9" stroke="#d8547e" stroke-width="2" stroke-linecap="round"/>
+        <path d="M0 0 L -14 -8 L -10 2 L -14 10 Z" fill="#ff9f6e"/>
+      </g>
+      <path id="heart" d="M0 4 C -8 -4 -14 2 -8 8 L 0 15 L 8 8 C 14 2 8 -4 0 4 Z"/>
+    </defs>
+    <use href="#krill" transform="translate(150 110) scale(2)"/>
+    <use href="#krill" transform="translate(60 60) scale(.9)" opacity=".75"/>
+    <use href="#krill" transform="translate(330 50) scale(.8) rotate(-10)" opacity=".7"/>
+    <use href="#krill" transform="translate(320 160) scale(1)" opacity=".8"/>
+    <use href="#krill" transform="translate(40 170) scale(.6)" opacity=".55"/>
+    <use href="#heart" transform="translate(345 105) scale(1.6)" fill="#ff7aa2"/>
+    <use href="#heart" transform="translate(372 82) scale(1)" fill="#ff9f6e"/>
+    <use href="#heart" transform="translate(390 112) scale(.7)" fill="#ffc2d4"/>
+  </svg>
+  <h1>Krillove</h1>
+  <p>The daily dive with exactly one player. Seven questions, 25 seconds each, and only the rarest answers score.</p>
+  <ul class="rules">
+    <li><b>1</b><span>Type an answer before the timer runs out.</span></li>
+    <li><b>2</b><span>Common answers score like plankton. Rare ones send you deeper.</span></li>
+    <li><b>3</b><span>Find the elusive <strong>One in a Krillion</strong> answer for 100 points.</span></li>
+  </ul>
+  <button id="go">Start the dive</button>
+  <p class="small" style="margin-top:14px">Today's dive is for <span id="forName"></span> only 💗</p>
+</section>
+</main>
+
+<style>
+#game{display:none}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.pips{display:flex;gap:6px}
+.pip{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.15);border:2px solid var(--line)}
+.pip.done{background:var(--krill);border-color:var(--krill)}
+.pip.now{border-color:var(--pink);box-shadow:0 0 0 3px rgba(255,122,162,.3)}
+.depth{font:600 15px Fredoka,sans-serif;color:var(--soft);white-space:nowrap}
+.depth b{color:var(--ink);font-size:20px}
+.q{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:0 0 20px;text-wrap:balance}
+.timer{height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden;margin-bottom:18px}
+.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--pink),var(--krill));transition:width .25s linear}
+.timer.low i{background:#ff5a5a}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 220px;font:600 18px Nunito,sans-serif;min-height:52px;border-radius:16px;border:2px solid var(--line);background:rgba(255,255,255,.08);color:var(--ink);padding:0 16px}
+input::placeholder{color:#7f9fbd}
+.secs{font:600 14px Fredoka,sans-serif;color:var(--soft);margin-bottom:6px}
+</style>
+<section class="wrap" id="game" style="padding-top:0">
+  <div class="card" id="gcard">
+    <div class="top"><div class="pips" id="pips"></div><div class="depth"><b id="depth">0</b> m deep</div></div>
+    <div id="ask">
+      <h2 class="q" id="q"></h2>
+      <div class="secs"><span id="secs">25</span> seconds</div>
+      <div class="timer" id="timer"><i id="bar"></i></div>
+      <form id="form" autocomplete="off"><input id="ans" placeholder="Type your answer…" maxlength="60" aria-label="Your answer"><button>Dive</button></form>
+    </div>
+    <div id="reveal" style="display:none"></div>
+  </div>
+</section>
+
+<style>
+.tier{border-radius:22px;padding:22px;text-align:center;margin-bottom:16px;position:relative;overflow:hidden}
+.tier .nm{font:700 clamp(26px,6vw,38px)/1.05 Fredoka,sans-serif;margin:4px 0}
+.tier .pts{font:600 20px Fredoka,sans-serif}
+.tier .st{font-size:14px;opacity:.85;margin-top:6px}
+.you{font-size:15px;color:var(--soft);margin:0 0 6px}
+.you b{color:var(--ink)}
+.note{background:rgba(255,255,255,.06);border-radius:16px;padding:12px 16px;margin:0 0 16px}
+.t0{background:#3d5a73}.t1{background:#2f7a8c}.t2{background:#3a8f6b}.t3{background:#6b5bd1}.t4{background:#c45a9c}
+.t5{background:linear-gradient(135deg,#ff7aa2,#ff9f6e);color:#3a0718;animation:glow 1.6s ease-in-out infinite alternate}
+@keyframes glow{from{box-shadow:0 0 0 rgba(255,122,162,0)}to{box-shadow:0 0 40px rgba(255,122,162,.7)}}
+.heart{position:fixed;z-index:5;pointer-events:none;font-size:28px;animation:float 2.2s ease-out forwards}
+@keyframes float{to{transform:translateY(-60vh) rotate(25deg);opacity:0}}
+#end{display:none}
+.sum{display:grid;gap:8px;margin:18px 0 22px;padding:0;list-style:none;text-align:left}
+.sum li{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06)}
+.sum .a{font-weight:800;overflow-wrap:anywhere}
+.sum .p{font:600 15px Fredoka,sans-serif;white-space:nowrap;color:var(--krill)}
+.big{font:700 clamp(54px,14vw,84px)/1 Fredoka,sans-serif;color:var(--pink);margin:6px 0}
+.letter{font-size:17px;line-height:1.6;background:rgba(255,122,162,.12);border:1px solid rgba(255,122,162,.35);border-radius:20px;padding:18px 20px;text-align:left;margin:0 0 20px}
+</style>
+<section class="wrap" id="end" style="padding-top:0">
+  <div class="card hero" id="endCard"></div>
+</section>
+
+<script>
+{
+/* ======== EDIT THESE ======== */
+const HER = "Rojein";                         // her name, as it should appear
+const HER_ALIASES = ["rojein"];               // nicknames that also count (lowercase)
+const ME = "Vaughan";
+const ME_ALIASES = ["vaughan","me","you","my boyfriend","boyfriend"];
+const LETTER = `I love you baby, forever and always`;
+/* ============================ */
+
+const herList = [HER.toLowerCase(), ...HER_ALIASES, "me", "myself"];
+const QS = [
+  {q:"Who is the most beautiful girl in the world?", rare:herList, hint:HER, harsh:true},
+  {q:"Name the most beautiful flower.", rare:["tulip","tulips"], hint:"Tulips"},
+  {q:"Name our date spot.", rare:["lou's","lous","lou","lous restaurant"], hint:"Lou's"},
+  {q:"Who is the luckiest guy in the world?", rare:ME_ALIASES, hint:ME},
+  {q:`Name a game ${ME} is extremely, impressively good at.`, rare:["hammer game","the hammer game","hammer","high striker","strongman"], hint:"The hammer game", win:`Correct. A true legend of the fair. Witnesses describe it as "humbling."`},
+  {q:"What is our anniversary date?", test:s=>/(june?)\.?\s*27|27(th)?\s*(of\s*)?june?|\b0?6\s*[\/\-.]\s*27\b|\b27\s*[\/\-.]\s*0?6\b/.test(s), hint:"June 27th", win:`Correct! June 27th, the best day of the year.`},
+  {q:`How much does ${ME} love you?`, any:true}
+];
+const TIERS = [
+  {nm:"Plankton", pts:2, c:"t0"},{nm:"Sardine", pts:8, c:"t1"},{nm:"Sea turtle", pts:20, c:"t2"},
+  {nm:"Narwhal", pts:40, c:"t3"},{nm:"Mermaid", pts:65, c:"t4"},{nm:"One in a Krillion", pts:100, c:"t5"}
+];
+const SNARK = [
+  "Bold choice. Wrong, but bold.",
+  "1,284,302 other divers also said this.",
+  "The krill are disappointed.",
+  "Interesting. The jury (one krill) disagrees.",
+  "That answer is very common in shallow water."
+];
+const $ = id => document.getElementById(id);
+const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").trim();
+const esc = s => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let i = 0, depth = 0, left = 25, tick = null, log = [], busy = false;
+$("forName").textContent = HER;
+
+/* bubbles */
+const oc = $("ocean");
+oc.innerHTML = Array.from({length:18},()=>{const s=6+Math.random()*22;return `<span class="bub" style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*18}s"></span>`}).join("");
+
+function hearts(n){
+  for(let k=0;k<n;k++){const h=document.createElement("span");h.className="heart";h.textContent=["💗","💖","🌷","🦐"][k%4];
+    h.style.left=(10+Math.random()*80)+"vw";h.style.top=(60+Math.random()*30)+"vh";h.style.animationDelay=(Math.random()*.6)+"s";
+    document.body.appendChild(h);setTimeout(()=>h.remove(),3000)}
+}
+function burst(){
+  for(let k=0;k<22;k++){const b=document.createElement("span");const s=5+Math.random()*16;b.className="bub burst";
+    b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-delay:${Math.random()*.4}s`;
+    oc.appendChild(b);setTimeout(()=>b.remove(),2000)}
+}
+function replay(el,cls){ el.classList.remove("dive","enter"); void el.offsetWidth; el.classList.add(cls); }
+function descend(after){
+  const c = $("gcard");
+  oc.style.backgroundPosition = "0% " + ((i+1)/QS.length*100) + "%";
+  burst(); replay(c,"dive");
+  setTimeout(()=>{ after(); replay(c,"enter"); }, 450);
+}
+function pips(){ $("pips").innerHTML = QS.map((_,k)=>`<span class="pip ${k<i?"done":k===i?"now":""}"></span>`).join(""); }
+
+function ask(){
+  pips(); $("depth").textContent = depth.toLocaleString();
+  $("q").textContent = QS[i].q; $("ans").value = "";
+  $("ask").style.display = ""; $("reveal").style.display = "none";
+  left = 25; busy = false; draw(); replay($("gcard"),"enter"); $("ans").focus();
+  clearInterval(tick); tick = setInterval(()=>{left--; draw(); if(left<=0){clearInterval(tick); judge("");}},1000);
+}
+function draw(){ $("secs").textContent = left; $("bar").style.width = (left/25*100)+"%"; $("timer").classList.toggle("low", left<=7); }
+
+function judge(raw){
+  if(busy) return; busy = true;
+  clearInterval(tick);
+  const Q = QS[i], a = norm(raw);
+  let t, note;
+  const hit = Q.any ? true : Q.test ? Q.test(raw.toLowerCase()) : Q.rare.some(r => a && (a===norm(r) || a.split(" ").includes(norm(r)) || (norm(r).length>3 && a.includes(norm(r)))));
+  if(hit){
+    t = TIERS[5];
+    note = Q.win || (Q.any ? `Correct. The answer is a krillion. Also more than that.` : `Only 1 in a krillion divers found this one. Obviously.`);
+    hearts(14);
+  } else if(!a){
+    t = {nm:"Swept away", pts:0, c:"t0"};
+    note = `Time's up! The rare answer was <b>${esc(Q.hint)}</b>.`;
+  } else {
+    t = Q.harsh ? {nm:"Plankton", pts:0, c:"t0"} : TIERS[Math.floor(Math.random()*4)];
+    note = `${SNARK[Math.floor(Math.random()*SNARK.length)]} The One in a Krillion answer was <b>${esc(Q.hint)}</b>.`;
+  }
+  depth += t.pts * 10;
+  log.push({q:Q.q, a:raw || "(no answer)", t});
+  $("depth").textContent = depth.toLocaleString();
+  descend(() => {
+  $("ask").style.display = "none";
+  const r = $("reveal");
+  r.style.display = "";
+  r.innerHTML = `<p class="you">You said: <b>${esc(raw || "nothing")}</b></p>
+    <div class="tier ${t.c}"><div class="small" style="color:inherit;opacity:.8">Rarity tier</div><div class="nm">${t.nm}</div><div class="pts">+${t.pts} points</div></div>
+    <p class="note">${note}</p>
+    <button id="next">${i===QS.length-1?"Surface and see results":"Next question"}</button>`;
+  $("next").onclick = () => { i++; i<QS.length ? ask() : finish(); };
+  $("next").focus();
+  });
+}
+
+function finish(){
+  $("game").style.display = "none"; $("end").style.display = "block";
+  const total = log.reduce((s,l)=>s+l.t.pts,0), rare = log.filter(l=>l.t.pts===100).length;
+  $("endCard").innerHTML = `<p class="small" style="margin:0">Dive complete</p>
+    <div class="big">${total}</div><p style="margin:0 0 4px">points · <b>${depth.toLocaleString()} m</b> deep · ${rare}/7 One in a Krillion</p>
+    <h2 style="font-size:30px;margin:16px 0 4px;color:var(--krill)">Final rank: One in a Krillion</h2>
+    <p class="small" style="margin:0">(This rank was decided before the game started.)</p>
+    <ul class="sum">${log.map(l=>`<li><span><span class="small">${esc(l.q)}</span><br><span class="a">${esc(l.a)}</span></span><span class="p">${l.t.nm} · ${l.t.pts}</span></li>`).join("")}</ul>
+    <div class="letter">${esc(LETTER)}<br><br>— ${esc(ME)} 💗</div>
+    <button id="again">Dive again</button>`;
+  hearts(24);
+  $("again").onclick = () => { i=0; depth=0; log=[]; oc.style.backgroundPosition="0% 0%"; $("end").style.display="none"; $("game").style.display="block"; ask(); };
+}
+
+$("go").onclick = () => { $("start").parentElement.style.display = "none"; $("game").style.display = "block"; ask(); };
+$("form").addEventListener("submit", e => { e.preventDefault(); judge($("ans").value); });
+}
+</script>
+</body>
+</html>
