@@ -18,6 +18,7 @@ html,body{height:100%}
 body{margin:0;color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,#1a6aa0 0%,var(--sea) 30%,var(--deep) 75%,#020c1a 100%);background-attachment:fixed;min-height:100%}
 h1,h2,.f{font-family:Fredoka,Nunito,sans-serif}
 button{font:600 17px Fredoka,sans-serif;min-height:48px;border:0;border-radius:999px;padding:0 26px;cursor:pointer;background:var(--pink);color:#3a0718;box-shadow:0 4px 0 #c04a73}
+button:disabled{opacity:.6;cursor:wait}
 button:active{transform:translateY(2px);box-shadow:0 2px 0 #c04a73}
 button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -73,7 +74,8 @@ button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3
     <use href="#heart" transform="translate(390 112) scale(.7)" fill="#ffc2d4"/>
   </svg>
   <h1>Krillove</h1>
-  <p>The daily dive with exactly one player. Seven questions, 25 seconds each, and only the rarest answers score.</p>
+  <p class="small" style="font-size:15px;margin-bottom:6px"><span id="today"></span></p>
+  <p>The daily dive with exactly one player. <span id="count">7</span> questions, 25 seconds each, and only the rarest answers score.</p>
   <ul class="rules">
     <li><b>1</b><span>Type an answer before the timer runs out.</span></li>
     <li><b>2</b><span>Common answers score like plankton. Rare ones send you deeper.</span></li>
@@ -142,24 +144,32 @@ input::placeholder{color:#7f9fbd}
 
 <script>
 {
-/* ======== EDIT THESE ======== */
-const HER = "Rojein";                         // her name, as it should appear
-const HER_ALIASES = ["rojein"];               // nicknames that also count (lowercase)
+/* Questions live in daily.json. This set is only used if that file can't be loaded. */
 const ME = "Vaughan";
-const ME_ALIASES = ["vaughan","me","you","my boyfriend","boyfriend"];
-const LETTER = `I love you baby, forever and always`;
-/* ============================ */
-
-const herList = [HER.toLowerCase(), ...HER_ALIASES, "me", "myself"];
-const QS = [
-  {q:"Who is the most beautiful girl in the world?", rare:herList, hint:HER, harsh:true},
-  {q:"Name the most beautiful flower.", rare:["tulip","tulips"], hint:"Tulips"},
-  {q:"Name our date spot.", rare:["lou's","lous","lou","lous restaurant"], hint:"Lou's"},
-  {q:"Who is the luckiest guy in the world?", rare:ME_ALIASES, hint:ME},
-  {q:`Name a game ${ME} is extremely, impressively good at.`, rare:["hammer game","the hammer game","hammer","high striker","strongman"], hint:"The hammer game", win:`Correct. A true legend of the fair. Witnesses describe it as "humbling."`},
-  {q:"What is our anniversary date?", test:s=>/(june?)\.?\s*27|27(th)?\s*(of\s*)?june?|\b0?6\s*[\/\-.]\s*27\b|\b27\s*[\/\-.]\s*0?6\b/.test(s), hint:"June 27th", win:`Correct! June 27th, the best day of the year.`},
-  {q:`How much does ${ME} love you?`, any:true}
-];
+const FALLBACK = {
+  letter: "I love you baby, forever and always",
+  questions: [
+    {q:"Who is the most beautiful girl in the world?", answers:["Rojein","me","myself"], harsh:true},
+    {q:"Name the most beautiful flower.", answers:["Tulips","tulip"]},
+    {q:"Name our date spot.", answers:["Lou's","lous","lou"]},
+    {q:"Who is the luckiest guy in the world?", answers:["Vaughan","me","you","my boyfriend","boyfriend"]},
+    {q:"Name a game Vaughan is extremely, impressively good at.", answers:["The hammer game","hammer game","hammer","high striker","strongman"], win:"Correct. A true legend of the fair. Witnesses describe it as \"humbling.\""},
+    {q:"What is our anniversary date?", answers:["June 27th"], pattern:"(june?)\\.?\\s*27|27(th)?\\s*(of\\s*)?june?|\\b0?6\\s*[\\/\\-.]\\s*27\\b|\\b27\\s*[\\/\\-.]\\s*0?6\\b", win:"Correct! June 27th, the best day of the year."},
+    {q:"How much does Vaughan love you?", any:true}
+  ]
+};
+let QS = [], LETTER = "";
+const pad = n => String(n).padStart(2,"0");
+const now = new Date(), TODAY = `${now.getFullYear()}-${pad(now.getMonth()+1)}-${pad(now.getDate())}`;
+function use(set){
+  LETTER = set.letter || FALLBACK.letter;
+  QS = (set.questions||[]).filter(x=>x && x.q).map(x=>{
+    let re = null; if(x.pattern){ try{ re = new RegExp(x.pattern,"i"); }catch(e){} }
+    const answers = Array.isArray(x.answers) ? x.answers.map(String) : [];
+    return {q:String(x.q), rare:answers, hint:x.hint||answers[0]||"", win:x.win, harsh:!!x.harsh, any:!!x.any, test: re ? (s=>re.test(s)) : null};
+  });
+  if(!QS.length) use(FALLBACK);
+}
 const TIERS = [
   {nm:"Plankton", pts:2, c:"t0"},{nm:"Sardine", pts:8, c:"t1"},{nm:"Sea turtle", pts:20, c:"t2"},
   {nm:"Narwhal", pts:40, c:"t3"},{nm:"Mermaid", pts:65, c:"t4"},{nm:"One in a Krillion", pts:100, c:"t5"}
@@ -176,7 +186,15 @@ const norm = s => s.toLowerCase().replace(/[^a-z0-9 ]/g,"").replace(/\s+/g," ").
 const esc = s => s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 let i = 0, depth = 0, left = 25, tick = null, log = [], busy = false;
-$("forName").textContent = HER;
+$("forName").textContent = "Rojein";
+$("today").textContent = now.toLocaleDateString(undefined,{weekday:"long",month:"long",day:"numeric"});
+$("go").disabled = true; $("go").textContent = "Loading today's dive…";
+let preview = null;
+if(location.hash === "#preview"){ try{ preview = JSON.parse(localStorage.getItem("krillove-preview")); }catch(e){} }
+(preview ? Promise.resolve({days:{[TODAY]:preview}}) : fetch("daily.json",{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); }))
+  .then(d=>{ use((d.days && d.days[TODAY]) || d.default || FALLBACK); if(preview) $("today").textContent = "Preview (only you can see this)"; })
+  .catch(()=>use(FALLBACK))
+  .finally(()=>{ $("go").disabled = false; $("go").textContent = "Start the dive"; $("count").textContent = QS.length; });
 
 /* bubbles */
 const oc = $("ocean");
@@ -247,7 +265,7 @@ function finish(){
   $("game").style.display = "none"; $("end").style.display = "block";
   const total = log.reduce((s,l)=>s+l.t.pts,0), rare = log.filter(l=>l.t.pts===100).length;
   $("endCard").innerHTML = `<p class="small" style="margin:0">Dive complete</p>
-    <div class="big">${total}</div><p style="margin:0 0 4px">points · <b>${depth.toLocaleString()} m</b> deep · ${rare}/7 One in a Krillion</p>
+    <div class="big">${total}</div><p style="margin:0 0 4px">points · <b>${depth.toLocaleString()} m</b> deep · ${rare}/${QS.length} One in a Krillion</p>
     <h2 style="font-size:30px;margin:16px 0 4px;color:var(--krill)">Final rank: One in a Krillion</h2>
     <p class="small" style="margin:0">(This rank was decided before the game started.)</p>
     <ul class="sum">${log.map(l=>`<li><span><span class="small">${esc(l.q)}</span><br><span class="a">${esc(l.a)}</span></span><span class="p">${l.t.nm} · ${l.t.pts}</span></li>`).join("")}</ul>
