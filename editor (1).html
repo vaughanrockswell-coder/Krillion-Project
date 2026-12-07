@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Krillove Editor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a friendly backstage workshop for the game
+   IDEA: the dive planner's logbook
+   PICTURE: the schedule of days and the question form itself
+   COLOUR and TYPE: same deep sea, coral pink, krill orange; Pixelify Sans
+   LAYOUT: one column: schedule, then the day form, then publish */
+:root{color-scheme:dark;--deep:#06213f;--ink:#eaf6ff;--soft:#a9c9e6;--pink:#ff7aa2;--krill:#ff9f6e;--card:rgba(8,32,62,.85);--line:rgba(169,201,230,.25)}
+*{box-sizing:border-box;min-width:0;font-family:"Pixelify Sans",monospace}
+body{margin:0;color:var(--ink);font-size:16px;line-height:1.5;background:linear-gradient(180deg,#1a6aa0,#0b3d6b 30%,#06213f 70%,#020c1a);background-attachment:fixed;min-height:100vh;overflow-x:clip}
+.wrap{max-width:820px;margin:0 auto;padding:clamp(20px,4vw,44px) 16px 60px;display:grid;gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,3.5vw,30px)}
+h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:0 0 6px;color:var(--pink)}
+h2{font-size:24px;margin:0 0 12px;color:var(--krill)}
+p{margin:0 0 12px}.soft{color:var(--soft)}.small{font-size:13px;color:var(--soft)}
+button,.btn{font-size:16px;min-height:44px;border:0;border-radius:999px;padding:0 20px;cursor:pointer;background:var(--pink);color:#3a0718;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.ghost,.btn.ghost{background:rgba(255,255,255,.1);color:var(--ink);border:1px solid var(--line)}
+button.x{background:none;color:var(--soft);padding:0 10px;min-height:36px}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #fff;outline-offset:2px}
+input,textarea,select{font-size:16px;width:100%;min-height:44px;border-radius:12px;border:2px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);padding:8px 12px}
+select option{background:#06213f}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-size:14px;color:var(--soft);margin:0 0 4px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<main class="wrap">
+
+<style>
+.days{display:grid;gap:8px;margin:0 0 14px;padding:0;list-style:none}
+.days li{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.06);flex-wrap:wrap}
+.days .d{font-weight:700;white-space:nowrap}
+.days .t{flex:1 1 160px;color:var(--soft);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tag{font-size:12px;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.tag.today{background:var(--pink);color:#3a0718}.tag.past{background:rgba(255,255,255,.12);color:var(--soft)}.tag.next{background:var(--krill);color:#3a0718}
+.empty{padding:14px;border-radius:14px;border:2px dashed var(--line);color:var(--soft);text-align:center;margin:0 0 14px}
+#status{min-height:1.5em;color:var(--krill)}
+</style>
+<section class="card">
+  <h1>Krillove editor</h1>
+  <p class="soft">Plan Rojein's dives. Write a day, preview it, then copy the updated file into GitHub.</p>
+  <p id="status" role="status"></p>
+  <div id="restore" hidden style="background:rgba(255,159,110,.15);border:1px solid var(--krill);border-radius:14px;padding:12px 14px;margin:0 0 14px">
+    <p style="margin:0 0 8px">You have unsaved work from <span id="restoreWhen"></span>. Want it back?</p>
+    <div class="row"><button id="doRestore">Restore it</button><button class="ghost" id="noRestore">Discard</button></div>
+  </div>
+  <p class="small" style="margin:0 0 12px">Everything you type is autosaved in this browser, so closing the tab won't lose it.</p>
+  <h2>Scheduled days</h2>
+  <ul class="days" id="days"></ul>
+  <div class="row"><button id="newDay">+ New day</button><button class="ghost" id="editDefault">Edit the default set</button></div>
+  <p class="small" style="margin-top:10px">The default set plays on any day with nothing scheduled.</p>
+</section>
+
+<style>
+.q{border:1px solid var(--line);border-radius:16px;padding:14px;margin:0 0 12px;background:rgba(255,255,255,.03)}
+.qh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.qh b{color:var(--krill)}
+.g2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:10px}
+@media(max-width:600px){.g2{grid-template-columns:minmax(0,1fr)}}
+.pat{font-size:13px;color:var(--krill);margin-top:6px}
+</style>
+<section class="card" id="formCard" hidden>
+  <h2 id="formTitle">New day</h2>
+  <div class="g2" style="margin-top:0">
+    <div id="dateBox"><label for="date">Date</label><input type="date" id="date"></div>
+    <div><label for="letter">Closing note (optional)</label><input id="letter" placeholder="I love you baby, forever and always"></div>
+  </div>
+  <div class="row" style="margin:14px 0"><button class="ghost" id="fromDefault">Start from the default questions</button></div>
+  <div id="qs"></div>
+  <div class="row"><button class="ghost" id="addQ">+ Add question</button></div>
+  <hr style="border:0;border-top:1px solid var(--line);margin:18px 0">
+  <div class="row"><button id="save">Save this day</button><button class="ghost" id="preview">Preview it</button><button class="ghost" id="cancel">Cancel</button><button class="x" id="del" style="margin-left:auto">Delete day</button></div>
+  <p id="formStatus" role="status" style="color:var(--krill);margin:12px 0 0;min-height:1.5em"></p>
+  <a class="btn" id="pvLink" href="index.html#preview" target="_blank" rel="noopener" hidden style="margin-top:4px">Open the preview</a>
+</section>
+
+<section class="card">
+  <h2>Publish</h2>
+  <p class="soft">When you're done, copy the updated file, open daily.json on GitHub, select everything, paste, and commit. The site updates within a minute or two.</p>
+  <p id="pubStatus" style="color:var(--krill);min-height:1.5em"></p>
+  <div class="row"><button id="copy">Copy updated daily.json</button><a class="btn ghost" id="gh" href="#" target="_blank" rel="noopener">Open daily.json on GitHub</a></div>
+  <details style="margin-top:16px"><summary class="small" style="cursor:pointer">Load a daily.json by pasting it (if the page couldn't load yours)</summary>
+    <textarea id="paste" style="margin-top:10px" placeholder="Paste the whole daily.json here"></textarea>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="loadPaste">Load it</button></div>
+  </details>
+  <textarea id="out" readonly style="margin-top:16px;min-height:140px;font-size:13px" aria-label="Updated daily.json"></textarea>
+</section>
+</main>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2,"0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const TODAY = ymd(new Date());
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const say = m => { $("status").textContent = m; $("formStatus").textContent = m; $("pubStatus").textContent = m; };
+let data = {default:{letter:"",questions:[]},days:{}}, editing = null; // date string, "default", or null
+
+/* GitHub edit link, worked out from username.github.io/repo */
+(() => {
+  const host = location.hostname, m = host.match(/^([^.]+)\.github\.io$/);
+  const repo = location.pathname.split("/").filter(Boolean)[0];
+  if(m && repo && repo !== "editor.html") $("gh").href = `https://github.com/${m[1]}/${repo}/edit/main/daily.json`;
+  else { $("gh").href = "https://github.com"; }
+})();
+
+function load(d){
+  if(!d || typeof d !== "object") throw new Error("bad");
+  data = {_howto:d._howto, default:d.default||{letter:"",questions:[]}, days:d.days||{}};
+  renderDays(); output();
+}
+fetch("daily.json",{cache:"no-store"}).then(r=>{ if(!r.ok) throw 0; return r.json(); })
+  .then(d=>{ load(d); published = JSON.stringify({default:data.default,days:data.days}); say("Loaded your current daily.json."); })
+  .catch(()=>{ renderDays(); output(); say("Couldn't load daily.json here. Paste it under Publish to start from your current file."); })
+  .finally(offerRestore);
+
+function label(k){ const [y,m,d] = k.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"}); }
+function renderDays(){
+  const keys = Object.keys(data.days).sort();
+  const next = keys.find(k=>k>TODAY);
+  $("days").innerHTML = keys.length ? keys.map(k=>{
+    const qs = data.days[k].questions||[];
+    const tag = k===TODAY ? '<span class="tag today">Today</span>' : k<TODAY ? '<span class="tag past">Past</span>' : k===next ? '<span class="tag next">Next up</span>' : "";
+    return `<li><span class="d">${esc(label(k))}</span>${tag}<span class="t">${esc(qs.length+" questions · "+(qs[0]?qs[0].q:""))}</span><button class="ghost" data-k="${esc(k)}">Edit</button></li>`;
+  }).join("") : "";
+  $("days").style.display = keys.length ? "" : "none";
+  let e = document.querySelector(".empty");
+  if(!keys.length && !e){ e = document.createElement("div"); e.className = "empty"; e.textContent = "No days scheduled yet. Every day plays the default set."; $("days").after(e); }
+  if(keys.length && e) e.remove();
+}
+$("days").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if(b) openDay(b.dataset.k); });
+
+function qRow(x={}, n){
+  const type = x.any ? "any" : x.harsh ? "harsh" : "normal";
+  const div = document.createElement("div"); div.className = "q";
+  if(x.pattern) div.dataset.pattern = x.pattern;
+  div.innerHTML = `<div class="qh"><b>Question ${n}</b><button class="x" data-rm>Remove</button></div>
+    <label>Prompt</label><input data-f="q" placeholder="Who is the most beautiful girl in the world?">
+    <div class="g2">
+      <div><label>One in a Krillion answers, separated by commas</label><input data-f="answers" placeholder="Rojein, me, myself"></div>
+      <div><label>If she answers something else</label><select data-f="type">
+        <option value="normal">Random low tier (Plankton to Mermaid)</option>
+        <option value="harsh">0 points, Plankton (no mercy)</option>
+        <option value="any">Every answer wins</option></select></div>
+    </div>
+    <div style="margin-top:10px"><label>Message when she gets it right (optional)</label><input data-f="win" placeholder="Only 1 in a krillion divers found this one. Obviously."></div>
+    ${x.pattern ? '<p class="pat">Smart date matching is on for this question (accepts many date formats).</p>' : ""}`;
+  div.querySelector('[data-f="q"]').value = x.q || "";
+  div.querySelector('[data-f="answers"]').value = (x.answers||[]).join(", ");
+  div.querySelector('[data-f="type"]').value = type;
+  div.querySelector('[data-f="win"]').value = x.win || "";
+  div.querySelector("[data-rm]").onclick = () => { div.remove(); renumber(); };
+  return div;
+}
+function renumber(){ [...$("qs").children].forEach((d,i)=>d.querySelector(".qh b").textContent = "Question "+(i+1)); }
+function fillQs(list){ $("qs").innerHTML = ""; list.forEach((x,i)=>$("qs").appendChild(qRow(x,i+1))); }
+
+function nextFree(){ const d = new Date(); for(let i=1;i<400;i++){ d.setDate(d.getDate()+1); const k = ymd(d); if(!data.days[k]) return k; } return TODAY; }
+function openDay(k, draft){
+  editing = k;
+  const set = draft || (k==="default" ? data.default : (data.days[k] || {letter:"",questions:[]}));
+  $("formTitle").textContent = k==="default" ? "Default set" : data.days[k] ? "Edit "+label(k) : "New day";
+  $("dateBox").style.visibility = k==="default" ? "hidden" : "";
+  $("date").value = k==="default" ? "" : (draft && draft.date) || k;
+  $("letter").value = set.letter || "";
+  fillQs(set.questions && set.questions.length ? set.questions : Array.from({length:7},()=>({})));
+  $("del").style.display = (k!=="default" && data.days[k]) ? "" : "none";
+  $("formCard").hidden = false; $("formCard").scrollIntoView({behavior:"smooth",block:"start"});
+  saveLocal();
+}
+/* ---- autosave: everything you type is kept in this browser until you discard it ---- */
+let published = "";
+function rawForm(){
+  if(editing===null) return null;
+  return {editing, date:$("date").value, letter:$("letter").value, questions:[...$("qs").children].map(d=>{
+    const get = f => d.querySelector(`[data-f="${f}"]`).value;
+    const t = get("type"), o = {q:get("q"), answers:get("answers").split(",").map(s=>s.trim()).filter(Boolean), win:get("win")};
+    if(t==="any") o.any = true; if(t==="harsh") o.harsh = true; if(d.dataset.pattern) o.pattern = d.dataset.pattern;
+    return o; })};
+}
+function saveLocal(){ try{ localStorage.setItem("krillove-work", JSON.stringify({data:{default:data.default,days:data.days}, form:rawForm(), at:Date.now()})); }catch(e){} }
+function offerRestore(){
+  let w = null; try{ w = JSON.parse(localStorage.getItem("krillove-work")); }catch(e){}
+  if(!w || !w.data) return;
+  const same = JSON.stringify(w.data) === published && !w.form;
+  if(same) return;
+  const bar = $("restore"); bar.hidden = false;
+  $("restoreWhen").textContent = new Date(w.at).toLocaleString(undefined,{weekday:"short",hour:"numeric",minute:"2-digit"});
+  $("doRestore").onclick = () => {
+    data.default = w.data.default; data.days = w.data.days; renderDays(); output(); bar.hidden = true;
+    if(w.form){ const f = w.form; openDay(f.editing, {letter:f.letter, date:f.date, questions:f.questions}); }
+    say("Restored your unsaved work.");
+  };
+  $("noRestore").onclick = () => { bar.hidden = true; try{ localStorage.removeItem("krillove-work"); }catch(e){} saveLocal(); };
+}
+document.addEventListener("input", saveLocal); document.addEventListener("change", saveLocal);
+$("newDay").onclick = () => openDay(nextFree());
+$("editDefault").onclick = () => openDay("default");
+$("fromDefault").onclick = () => fillQs(JSON.parse(JSON.stringify(data.default.questions||[])));
+$("addQ").onclick = () => $("qs").appendChild(qRow({}, $("qs").children.length+1));
+$("cancel").onclick = () => { $("formCard").hidden = true; $("pvLink").hidden = true; editing = null; saveLocal(); };
+
+function collect(){
+  const qs = [...$("qs").children].map(d=>{
+    const get = f => d.querySelector(`[data-f="${f}"]`).value.trim();
+    const o = {q:get("q")}; if(!o.q) return null;
+    const ans = get("answers").split(",").map(s=>s.trim()).filter(Boolean);
+    const type = get("type");
+    if(type==="any") o.any = true; else { if(!ans.length) return {error:o.q}; o.answers = ans; }
+    if(type==="harsh") o.harsh = true;
+    if(get("win")) o.win = get("win");
+    if(d.dataset.pattern && type!=="any") o.pattern = d.dataset.pattern;
+    return o;
+  }).filter(Boolean);
+  const bad = qs.find(x=>x.error);
+  if(bad){ say(`"${bad.error}" needs at least one answer, or set it to "Every answer wins".`); return null; }
+  if(!qs.length){ say("Add at least one question."); return null; }
+  const set = {questions:qs}; const l = $("letter").value.trim(); if(l) set.letter = l;
+  return set;
+}
+$("save").onclick = () => {
+  const set = collect(); if(!set) return;
+  if(editing==="default"){ data.default = set; say("Default set saved. Copy the updated file below to publish it."); }
+  else {
+    const k = $("date").value; if(!k){ say("Pick a date."); return; }
+    if(editing && editing!==k) delete data.days[editing];
+    data.days[k] = set; say(`Saved ${label(k)}. Copy the updated file below to publish it.`);
+  }
+  $("formCard").hidden = true; $("pvLink").hidden = true; editing = null; renderDays(); output(); saveLocal();
+};
+$("del").onclick = () => {
+  if(editing && data.days[editing]){ const k = editing; delete data.days[k]; say(`Deleted ${label(k)}. Copy the updated file to publish the change.`); }
+  $("formCard").hidden = true; editing = null; renderDays(); output(); saveLocal();
+};
+$("preview").onclick = () => {
+  const set = collect(); if(!set) return;
+  try{ localStorage.setItem("krillove-preview", JSON.stringify(set)); }
+  catch(e){ say("Preview needs browser storage, which is blocked in this browser. Try another browser, or turn off private browsing."); return; }
+  $("pvLink").hidden = false;
+  let w = null; try{ w = window.open("index.html#preview","_blank"); }catch(e){}
+  say(w ? "Preview opened in a new tab. It's only on your device and isn't published yet."
+        : "Preview is ready. Tap \"Open the preview\" below (your browser blocked the automatic tab). It isn't published yet.");
+};
+
+function output(){
+  const days = {}; Object.keys(data.days).sort().forEach(k=>days[k]=data.days[k]);
+  const o = {}; if(data._howto) o._howto = data._howto; o.default = data.default; o.days = days;
+  $("out").value = JSON.stringify(o,null,2)+"\n";
+}
+$("copy").onclick = async () => {
+  try{ await navigator.clipboard.writeText($("out").value); say("Copied! Now open daily.json on GitHub, select all, paste, and commit."); }
+  catch(e){ $("out").select(); say("Couldn't copy automatically. The text is selected below, so copy it with Ctrl+C / Cmd+C."); }
+};
+$("loadPaste").onclick = () => {
+  try{ load(JSON.parse($("paste").value)); say("Loaded the pasted file."); $("paste").value = ""; }
+  catch(e){ say("That doesn't look like a valid daily.json. Make sure you pasted the whole file."); }
+};
+}
+</script>
+</body>
+</html>
