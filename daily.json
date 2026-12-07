@@ -1,4 +1,4 @@
-
+{
   "_howto": "Add a day under \"days\" using the date as YYYY-MM-DD. Each question: q = the prompt, answers = One in a Krillion answers (first one is shown when she misses), optional win = custom message when she gets it, harsh:true = any other answer scores 0, any:true = every answer wins. Days with no entry use \"default\". Easiest: use editor.html.",
   "default": {
     "letter": "I love you baby, forever and always",
