@@ -1,4 +1,4 @@
-{
+
   "_howto": "Add a day under \"days\" using the date as YYYY-MM-DD. Each question: q = the prompt, answers = One in a Krillion answers (first one is shown when she misses), optional win = custom message when she gets it, harsh:true = any other answer scores 0, any:true = every answer wins. Days with no entry use \"default\". Easiest: use editor.html.",
   "default": {
     "letter": "I love you baby, forever and always",
@@ -62,5 +62,69 @@
       }
     ]
   },
-  "days": {}
+  "days": {
+    "2026-12-07": {
+      "questions": [
+        {
+          "q": "How many times do we tap each other's hands to show love?",
+          "answers": [
+            "Twice",
+            "2",
+            "2 times"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name what the weather was like on our first date ( Hint: Vaughan likes this weather now because he thinks of you when it happens)",
+          "answers": [
+            "Rain",
+            "raining"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name the first band that we heard at our first Lou's date",
+          "answers": [
+            "Blue Light Bandits"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name a ball that we got high on",
+          "answers": [
+            "moth balls",
+            "moth",
+            "mothballs"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name Vaughan's favorite nickname to be called by Rojein",
+          "answers": [
+            "my love"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name a food that Rojein and Vaughan probably shouldn't cook again",
+          "answers": [
+            "salmon"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name where we said the first I love you",
+          "answers": [
+            "paddle board",
+            "water",
+            "paddle boarding",
+            "big bear",
+            "california"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        }
+      ],
+      "letter": "Happy 6-month anniversary of our first date my beautiful girl. I look forward to infinitely more dates with you and watching our love grow. I love you in this universe and in every universe; you are my constant. I love you Rojein Joon, forever and always."
+    }
+  }
 }
