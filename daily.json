@@ -262,6 +262,62 @@
         }
       ],
       "letter": "I cannot wait to see you friday my love"
+    },
+    "2026-12-09": {
+      "questions": [
+        {
+          "q": "Name a videogame we play together",
+          "answers": [
+            "GTA6",
+            "gta6",
+            "gta 6",
+            "GTA 6",
+            "grand theft auto six",
+            "grand theft auto six"
+          ],
+          "harsh": true,
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name a froyo/ice cream shop",
+          "answers": [
+            "Berryline",
+            "berry line"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name a way we say i love you without saying i love you",
+          "any": true,
+          "win": "Onlu 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Who has smellier farts",
+          "answers": [
+            "Vaughan"
+          ],
+          "win": "just barely"
+        },
+        {
+          "q": "Name something you value out of our relationship (every answer wins lol)",
+          "any": true,
+          "win": "i love you Rojein"
+        },
+        {
+          "q": "Name the date of when we first met",
+          "answers": [
+            "June 6th"
+          ],
+          "win": "awwwwwwwwww yayyyyy",
+          "pattern": "(june?)\\.?\\s*27|27(th)?\\s*(of\\s*)?june?|\\b0?6\\s*[\\/\\-.]\\s*27\\b|\\b27\\s*[\\/\\-.]\\s*0?6\\b"
+        },
+        {
+          "q": "If you had to say one thing about Vaughan to explain who he is what would it be (this can be anything again, i am just curious)",
+          "any": true,
+          "win": "i love you"
+        }
+      ],
+      "letter": "you complete me"
     }
   }
 }
