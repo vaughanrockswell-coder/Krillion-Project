@@ -1,389 +1,380 @@
-{\rtf1\ansi\ansicpg1252\cocoartf2907
-\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
-{\colortbl;\red255\green255\blue255;}
-{\*\expandedcolortbl;;}
-\margl1440\margr1440\vieww30040\viewh18980\viewkind0
-\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
-
-\f0\fs24 \cf0 \{\
-  "_howto": "Add a day under \\"days\\" using the date as YYYY-MM-DD. Each question: q = the prompt, answers = One in a Krillion answers (first one is shown when she misses), optional win = custom message when she gets it, harsh:true = any other answer scores 0, any:true = every answer wins. Days with no entry use \\"default\\". Easiest: use editor.html.",\
-  "default": \{\
-    "letter": "I love you baby, forever and always",\
-    "questions": [\
-      \{\
-        "q": "Who is the most beautiful girl in the world?",\
-        "answers": [\
-          "Rojein",\
-          "me",\
-          "myself"\
-        ],\
-        "harsh": true\
-      \},\
-      \{\
-        "q": "Name the most beautiful flower.",\
-        "answers": [\
-          "Tulips",\
-          "tulip"\
-        ]\
-      \},\
-      \{\
-        "q": "Name our date spot.",\
-        "answers": [\
-          "Lou's",\
-          "lous",\
-          "lou"\
-        ]\
-      \},\
-      \{\
-        "q": "Who is the luckiest guy in the world?",\
-        "answers": [\
-          "Vaughan",\
-          "me",\
-          "you",\
-          "my boyfriend",\
-          "boyfriend"\
-        ]\
-      \},\
-      \{\
-        "q": "Name a game Vaughan is extremely, impressively good at.",\
-        "answers": [\
-          "The hammer game",\
-          "hammer game",\
-          "hammer",\
-          "high striker",\
-          "strongman"\
-        ],\
-        "win": "Correct. A true legend of the fair. Witnesses describe it as \\"humbling.\\""\
-      \},\
-      \{\
-        "q": "What is our anniversary date?",\
-        "answers": [\
-          "June 27th"\
-        ],\
-        "pattern": "(june?)\\\\.?\\\\s*27|27(th)?\\\\s*(of\\\\s*)?june?|\\\\b0?6\\\\s*[\\\\/\\\\-.]\\\\s*27\\\\b|\\\\b27\\\\s*[\\\\/\\\\-.]\\\\s*0?6\\\\b",\
-        "win": "Correct! June 27th, the best day of the year."\
-      \},\
-      \{\
-        "q": "How much does Vaughan love you?",\
-        "any": true\
-      \}\
-    ]\
-  \},\
-  "days": \{\
-    "2026-12-06": \{\
-      "questions": [\
-        \{\
-          "q": "How many times do we tap each other's hands to show love?",\
-          "answers": [\
-            "Twice",\
-            "2",\
-            "2 times",\
-            "two",\
-            "two times",\
-            "2x"\
-          ]\
-        \},\
-        \{\
-          "q": "Name what the weather was like on our first date. (Hint: Vaughan likes this weather now because he thinks of you when it happens)",\
-          "answers": [\
-            "Rain",\
-            "raining",\
-            "rainy"\
-          ]\
-        \},\
-        \{\
-          "q": "Name the first band that we heard at our first Lou's date.",\
-          "answers": [\
-            "Blue Light Bandits",\
-            "blue light bandit",\
-            "bluelight bandits",\
-            "bluelight bandit",\
-            "bandits"\
-          ]\
-        \},\
-        \{\
-          "q": "Name a ball that we got high on.",\
-          "answers": [\
-            "Moth balls",\
-            "moth",\
-            "mothballs",\
-            "mothball"\
-          ]\
-        \},\
-        \{\
-          "q": "Name Vaughan's favorite nickname to be called by Rojein.",\
-          "answers": [\
-            "My love",\
-            "mylove"\
-          ]\
-        \},\
-        \{\
-          "q": "Name a food that Rojein and Vaughan probably shouldn't cook again.",\
-          "answers": [\
-            "Salmon"\
-          ]\
-        \},\
-        \{\
-          "q": "Name where we said the first I love you.",\
-          "answers": [\
-            "Paddle boarding",\
-            "paddle board",\
-            "paddleboard",\
-            "paddleboarding",\
-            "water",\
-            "big bear",\
-            "bigbear",\
-            "california"\
-          ]\
-        \}\
-      ],\
-      "letter": "Happy 6 months anniversary of our first date my beautiful girl. I look forward to infinitely more dates with you and our love growing. I love you in this universe and in every universe, you are my constant. I love you Rojein Joon, forever and always."\
-    \},\
-    "2026-12-07": \{\
-      "questions": [\
-        \{\
-          "q": "How many times do we tap each other's hands to show love?",\
-          "answers": [\
-            "Twice",\
-            "2",\
-            "2 times",\
-            "two",\
-            "two times",\
-            "2x"\
-          ]\
-        \},\
-        \{\
-          "q": "Name what the weather was like on our first date. (Hint: Vaughan likes this weather now because he thinks of you when it happens)",\
-          "answers": [\
-            "Rain",\
-            "raining",\
-            "rainy"\
-          ]\
-        \},\
-        \{\
-          "q": "Name the first band that we heard at our first Lou's date.",\
-          "answers": [\
-            "Blue Light Bandits",\
-            "blue light bandit",\
-            "bluelight bandits",\
-            "bluelight bandit",\
-            "bandits"\
-          ]\
-        \},\
-        \{\
-          "q": "Name a ball that we got high on.",\
-          "answers": [\
-            "Moth balls",\
-            "moth",\
-            "mothballs",\
-            "mothball"\
-          ]\
-        \},\
-        \{\
-          "q": "Name Vaughan's favorite nickname to be called by Rojein.",\
-          "answers": [\
-            "My love",\
-            "mylove"\
-          ]\
-        \},\
-        \{\
-          "q": "Name a food that Rojein and Vaughan probably shouldn't cook again.",\
-          "answers": [\
-            "Salmon"\
-          ]\
-        \},\
-        \{\
-          "q": "Name where we said the first I love you.",\
-          "answers": [\
-            "Paddle boarding",\
-            "paddle board",\
-            "paddleboard",\
-            "paddleboarding",\
-            "water",\
-            "big bear",\
-            "bigbear",\
-            "california"\
-          ]\
-        \}\
-      ],\
-      "letter": "Happy 6 months anniversary of our first date my beautiful girl. I look forward to infinitely more dates with you and our love growing. I love you in this universe and in every universe, you are my constant. I love you Rojein Joon, forever and always."\
-    \},\
-    "2026-12-08": \{\
-      "questions": [\
-        \{\
-          "q": "Name Vaughan's favorite color",\
-          "answers": [\
-            "Green"\
-          ],\
-          "win": "Only 1 in a krillion divers found this one."\
-        \},\
-        \{\
-          "q": "Name a food that Vaughan loves",\
-          "answers": [\
-            "Chicken parm",\
-            "Chicken parmesan",\
-            "me"\
-          ],\
-          "win": "Only 1 in a krillion divers found this one"\
-        \},\
-        \{\
-          "q": "Name an alcoholic beverage that makes us \\"happy\\" (we drank them a lot around halloweeen)",\
-          "answers": [\
-            "Happy Dads"\
-          ],\
-          "win": "Only 1 in a krillion divers found this one"\
-        \},\
-        \{\
-          "q": "Name a topping/seasoning that Vaughan uses on his eggs",\
-          "answers": [\
-            "red pepper",\
-            "crushed red pepper",\
-            "pepper",\
-            "oregano",\
-            "salt",\
-            "pepper"\
-          ],\
-          "win": "Only 1 in a krillion divers found this one"\
-        \},\
-        \{\
-          "q": "Name something that caused Rojein's eye to swell up",\
-          "answers": [\
-            "Pineapple"\
-          ],\
-          "win": "Only 1 in a krillion divers found this one"\
-        \},\
-        \{\
-          "q": "Name a place that Vaughan had to visit to purchase benadryl for Rojein (we also got hot funyons there)",\
-          "answers": [\
-            "Symphony Market"\
-          ],\
-          "win": "Only 1 in a krillion divers found this one"\
-        \},\
-        \{\
-          "q": "Name a place where Rojein wants to get engaged (by Vaughan of course)",\
-          "answers": [\
-            "Lake Como",\
-            "Italy"\
-          ],\
-          "win": "Only 1 in a krillion divers found this one"\
-        \}\
-      ],\
-      "letter": "I cannot wait to see you friday my love"\
-    \},\
-    "2026-12-09": \{\
-      "questions": [\
-        \{\
-          "q": "Name a videogame we play together",\
-          "answers": [\
-            "GTA6",\
-            "gta6",\
-            "gta 6",\
-            "GTA 6",\
-            "grand theft auto six",\
-            "grand theft auto six"\
-          ],\
-          "harsh": true,\
-          "win": "Only 1 in a krillion divers found this one."\
-        \},\
-        \{\
-          "q": "Name a froyo/ice cream shop",\
-          "answers": [\
-            "Berryline",\
-            "berry line"\
-          ],\
-          "win": "Onlu 1 in a krillion divers found this one."\
-        \},\
-        \{\
-          "q": "Name a way we say i love you without saying i love you",\
-          "any": true,\
-          "win": "Onlu 1 in a krillion divers found this one."\
-        \},\
-        \{\
-          "q": "Who has smellier farts",\
-          "answers": [\
-            "Vaughan"\
-          ],\
-          "win": "just barely"\
-        \},\
-        \{\
-          "q": "Name something you value out of our relationship (every answer wins lol)",\
-          "any": true,\
-          "win": "i love you Rojein"\
-        \},\
-        \{\
-          "q": "Name the date of when we first met",\
-          "answers": [\
-            "June 6th"\
-          ],\
-          "win": "awwwwwwwwww yayyyyy",\
-          "pattern": "(june?)\\\\.?\\\\s*27|27(th)?\\\\s*(of\\\\s*)?june?|\\\\b0?6\\\\s*[\\\\/\\\\-.]\\\\s*27\\\\b|\\\\b27\\\\s*[\\\\/\\\\-.]\\\\s*0?6\\\\b"\
-        \},\
-        \{\
-          "q": "If you had to say one thing about Vaughan to explain who he is what would it be (this can be anything again, i am just curious)",\
-          "any": true,\
-          "win": "i love you"\
-        \}\
-      ],\
-      "letter": "you complete me"\
-    \},\
-    "2026-12-10": \{\
-      "questions": [\
-        \{\
-          "q": "Name a videogame we play together",\
-          "answers": [\
-            "GTA6",\
-            "gta6",\
-            "gta 6",\
-            "GTA 6",\
-            "grand theft auto six",\
-            "grand theft auto six"\
-          ],\
-          "harsh": true,\
-          "win": "Only 1 in a krillion divers found this one."\
-        \},\
-        \{\
-          "q": "Name a froyo/ice cream shop",\
-          "answers": [\
-            "Berryline",\
-            "berry line"\
-          ],\
-          "win": "Only 1 in a krillion divers found this one."\
-        \},\
-        \{\
-          "q": "Name a way we say i love you without saying i love you",\
-          "any": true,\
-          "win": "Onlu 1 in a krillion divers found this one."\
-        \},\
-        \{\
-          "q": "Who has smellier farts",\
-          "answers": [\
-            "Vaughan",\
-            "you",\
-            "my boyfriend",\
-            "boyfriend"\
-          ],\
-          "win": "just barely"\
-        \},\
-        \{\
-          "q": "Name something you value out of our relationship (every answer wins lol)",\
-          "any": true,\
-          "win": "i love you Rojein"\
-        \},\
-        \{\
-          "q": "Name the date of when we first met",\
-          "answers": [\
-            "June 6th"\
-          ],\
-          "win": "awwwwwwwwww yayyyyy",\
-          "pattern": "(june?)\\\\.?\\\\s*27|27(th)?\\\\s*(of\\\\s*)?june?|\\\\b0?6\\\\s*[\\\\/\\\\-.]\\\\s*27\\\\b|\\\\b27\\\\s*[\\\\/\\\\-.]\\\\s*0?6\\\\b"\
-        \},\
-        \{\
-          "q": "If you had to say one thing about Vaughan to explain who he is what would it be (this can be anything again, i am just curious)",\
-          "any": true,\
-          "win": "i love you"\
-        \}\
-      ]\
-    \}\
-  \}\
-\}\
+{
+  "default": {
+    "letter": "I love you baby, forever and always",
+    "questions": [
+      {
+        "q": "Who is the most beautiful girl in the world?",
+        "answers": [
+          "Rojein",
+          "me",
+          "myself"
+        ],
+        "harsh": true
+      },
+      {
+        "q": "Name the most beautiful flower.",
+        "answers": [
+          "Tulips",
+          "tulip"
+        ]
+      },
+      {
+        "q": "Name our date spot.",
+        "answers": [
+          "Lou's",
+          "lous",
+          "lou"
+        ]
+      },
+      {
+        "q": "Who is the luckiest guy in the world?",
+        "answers": [
+          "Vaughan",
+          "me",
+          "you",
+          "my boyfriend",
+          "boyfriend"
+        ]
+      },
+      {
+        "q": "Name a game Vaughan is extremely, impressively good at.",
+        "answers": [
+          "The hammer game",
+          "hammer game",
+          "hammer",
+          "high striker",
+          "strongman"
+        ],
+        "win": "Correct. A true legend of the fair. Witnesses describe it as \"humbling.\""
+      },
+      {
+        "q": "What is our anniversary date?",
+        "answers": [
+          "June 27th"
+        ],
+        "pattern": "(june?)\\.?\\s*27|27(th)?\\s*(of\\s*)?june?|\\b0?6\\s*[\\/\\-.]\\s*27\\b|\\b27\\s*[\\/\\-.]\\s*0?6\\b",
+        "win": "Correct! June 27th, the best day of the year."
+      },
+      {
+        "q": "How much does Vaughan love you?",
+        "any": true
+      }
+    ]
+  },
+  "days": {
+    "2026-12-06": {
+      "questions": [
+        {
+          "q": "How many times do we tap each other's hands to show love?",
+          "answers": [
+            "Twice",
+            "2",
+            "2 times",
+            "two",
+            "two times",
+            "2x"
+          ]
+        },
+        {
+          "q": "Name what the weather was like on our first date. (Hint: Vaughan likes this weather now because he thinks of you when it happens)",
+          "answers": [
+            "Rain",
+            "raining",
+            "rainy"
+          ]
+        },
+        {
+          "q": "Name the first band that we heard at our first Lou's date.",
+          "answers": [
+            "Blue Light Bandits",
+            "blue light bandit",
+            "bluelight bandits",
+            "bluelight bandit",
+            "bandits"
+          ]
+        },
+        {
+          "q": "Name a ball that we got high on.",
+          "answers": [
+            "Moth balls",
+            "moth",
+            "mothballs",
+            "mothball"
+          ]
+        },
+        {
+          "q": "Name Vaughan's favorite nickname to be called by Rojein.",
+          "answers": [
+            "My love",
+            "mylove"
+          ]
+        },
+        {
+          "q": "Name a food that Rojein and Vaughan probably shouldn't cook again.",
+          "answers": [
+            "Salmon"
+          ]
+        },
+        {
+          "q": "Name where we said the first I love you.",
+          "answers": [
+            "Paddle boarding",
+            "paddle board",
+            "paddleboard",
+            "paddleboarding",
+            "water",
+            "big bear",
+            "bigbear",
+            "california"
+          ]
+        }
+      ],
+      "letter": "Happy 6 months anniversary of our first date my beautiful girl. I look forward to infinitely more dates with you and our love growing. I love you in this universe and in every universe, you are my constant. I love you Rojein Joon, forever and always."
+    },
+    "2026-12-07": {
+      "questions": [
+        {
+          "q": "How many times do we tap each other's hands to show love?",
+          "answers": [
+            "Twice",
+            "2",
+            "2 times",
+            "two",
+            "two times",
+            "2x"
+          ]
+        },
+        {
+          "q": "Name what the weather was like on our first date. (Hint: Vaughan likes this weather now because he thinks of you when it happens)",
+          "answers": [
+            "Rain",
+            "raining",
+            "rainy"
+          ]
+        },
+        {
+          "q": "Name the first band that we heard at our first Lou's date.",
+          "answers": [
+            "Blue Light Bandits",
+            "blue light bandit",
+            "bluelight bandits",
+            "bluelight bandit",
+            "bandits"
+          ]
+        },
+        {
+          "q": "Name a ball that we got high on.",
+          "answers": [
+            "Moth balls",
+            "moth",
+            "mothballs",
+            "mothball"
+          ]
+        },
+        {
+          "q": "Name Vaughan's favorite nickname to be called by Rojein.",
+          "answers": [
+            "My love",
+            "mylove"
+          ]
+        },
+        {
+          "q": "Name a food that Rojein and Vaughan probably shouldn't cook again.",
+          "answers": [
+            "Salmon"
+          ]
+        },
+        {
+          "q": "Name where we said the first I love you.",
+          "answers": [
+            "Paddle boarding",
+            "paddle board",
+            "paddleboard",
+            "paddleboarding",
+            "water",
+            "big bear",
+            "bigbear",
+            "california"
+          ]
+        }
+      ],
+      "letter": "Happy 6 months anniversary of our first date my beautiful girl. I look forward to infinitely more dates with you and our love growing. I love you in this universe and in every universe, you are my constant. I love you Rojein Joon, forever and always."
+    },
+    "2026-12-08": {
+      "questions": [
+        {
+          "q": "Name Vaughan's favorite color",
+          "answers": [
+            "Green"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name a food that Vaughan loves",
+          "answers": [
+            "Chicken parm",
+            "Chicken parmesan",
+            "me"
+          ],
+          "win": "Only 1 in a krillion divers found this one"
+        },
+        {
+          "q": "Name an alcoholic beverage that makes us \"happy\" (we drank them a lot around halloweeen)",
+          "answers": [
+            "Happy Dads"
+          ],
+          "win": "Only 1 in a krillion divers found this one"
+        },
+        {
+          "q": "Name a topping/seasoning that Vaughan uses on his eggs",
+          "answers": [
+            "red pepper",
+            "crushed red pepper",
+            "pepper",
+            "oregano",
+            "salt",
+            "pepper"
+          ],
+          "win": "Only 1 in a krillion divers found this one"
+        },
+        {
+          "q": "Name something that caused Rojein's eye to swell up",
+          "answers": [
+            "Pineapple"
+          ],
+          "win": "Only 1 in a krillion divers found this one"
+        },
+        {
+          "q": "Name a place that Vaughan had to visit to purchase benadryl for Rojein (we also got hot funyons there)",
+          "answers": [
+            "Symphony Market"
+          ],
+          "win": "Only 1 in a krillion divers found this one"
+        },
+        {
+          "q": "Name a place where Rojein wants to get engaged (by Vaughan of course)",
+          "answers": [
+            "Lake Como",
+            "Italy"
+          ],
+          "win": "Only 1 in a krillion divers found this one"
+        }
+      ],
+      "letter": "I cannot wait to see you friday my love"
+    },
+    "2026-12-09": {
+      "questions": [
+        {
+          "q": "Name a videogame we play together",
+          "answers": [
+            "GTA6",
+            "gta6",
+            "gta 6",
+            "GTA 6",
+            "grand theft auto six",
+            "grand theft auto six"
+          ],
+          "harsh": true,
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name a froyo/ice cream shop",
+          "answers": [
+            "Berryline",
+            "berry line"
+          ],
+          "win": "Onlu 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name a way we say i love you without saying i love you",
+          "any": true,
+          "win": "Onlu 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Who has smellier farts",
+          "answers": [
+            "Vaughan"
+          ],
+          "win": "just barely"
+        },
+        {
+          "q": "Name something you value out of our relationship (every answer wins lol)",
+          "any": true,
+          "win": "i love you Rojein"
+        },
+        {
+          "q": "Name the date of when we first met",
+          "answers": [
+            "June 6th"
+          ],
+          "win": "awwwwwwwwww yayyyyy",
+          "pattern": "(june?)\\.?\\s*27|27(th)?\\s*(of\\s*)?june?|\\b0?6\\s*[\\/\\-.]\\s*27\\b|\\b27\\s*[\\/\\-.]\\s*0?6\\b"
+        },
+        {
+          "q": "If you had to say one thing about Vaughan to explain who he is what would it be (this can be anything again, i am just curious)",
+          "any": true,
+          "win": "i love you"
+        }
+      ],
+      "letter": "you complete me"
+    },
+    "2026-12-10": {
+      "questions": [
+        {
+          "q": "Name a videogame we play together",
+          "answers": [
+            "GTA6",
+            "gta6",
+            "gta 6",
+            "GTA 6",
+            "grand theft auto six",
+            "grand theft auto six"
+          ],
+          "harsh": true,
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name a froyo/ice cream shop",
+          "answers": [
+            "Berryline",
+            "berry line"
+          ],
+          "win": "Only 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Name a way we say i love you without saying i love you",
+          "any": true,
+          "win": "Onlu 1 in a krillion divers found this one."
+        },
+        {
+          "q": "Who has smellier farts",
+          "answers": [
+            "Vaughan",
+            "you",
+            "my boyfriend",
+            "boyfriend"
+          ],
+          "win": "just barely"
+        },
+        {
+          "q": "Name something you value out of our relationship (every answer wins lol)",
+          "any": true,
+          "win": "i love you Rojein"
+        },
+        {
+          "q": "Name the date of when we first met",
+          "answers": [
+            "June 6th"
+          ],
+          "win": "awwwwwwwwww yayyyyy",
+          "pattern": "(june?)\\.?\\s*27|27(th)?\\s*(of\\s*)?june?|\\b0?6\\s*[\\/\\-.]\\s*27\\b|\\b27\\s*[\\/\\-.]\\s*0?6\\b"
+        },
+        {
+          "q": "If you had to say one thing about Vaughan to explain who he is what would it be (this can be anything again, i am just curious)",
+          "any": true,
+          "win": "i love you"
+        }
+      ]
+    }
+  }
 }
